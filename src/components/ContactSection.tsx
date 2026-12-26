@@ -56,24 +56,24 @@ export function ContactSection() {
     <section id="contact" className="relative z-10 py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left column: direct channels & availability */}
+          {/* Left column */}
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-cyan-300">Contact</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <p className="text-sm font-semibold text-[#9b672d]">Contact</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#17181c] sm:text-4xl">
               {PROFILE.contactHeadline}
             </h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-300">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[#3a3d45]">
               {PROFILE.contactMessage}
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-white/10 pt-7 text-sm">
+            <div className="mt-8 space-y-4 border-t border-[#17181c]/12 pt-7 text-sm">
               <div className="flex items-center justify-between gap-3">
                 <a
                   href={`mailto:${PROFILE.email}`}
                   data-cursor="link"
-                  className="inline-flex items-center gap-3 text-slate-200 hover:text-cyan-300 transition-colors"
+                  className="inline-flex items-center gap-3 text-[#17181c] hover:text-[#154239] transition-colors"
                 >
-                  <Mail className="h-4 w-4 text-cyan-400 shrink-0" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#154239] shrink-0" aria-hidden="true" />
                   <span className="font-mono text-xs sm:text-sm">{PROFILE.email}</span>
                 </a>
                 <button
@@ -81,9 +81,9 @@ export function ContactSection() {
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
                   data-cursor="button"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-white/12 px-2.5 py-1 text-xs text-slate-300 hover:border-cyan-400/50 hover:text-white transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#17181c]/20 px-2.5 py-1 text-xs font-medium text-[#17181c] hover:bg-[#17181c] hover:text-[#faf8f4] transition-colors whitespace-nowrap"
                 >
-                  {copiedEmail ? <Check className="h-3.5 w-3.5 text-cyan-300" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copiedEmail ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
@@ -91,17 +91,17 @@ export function ContactSection() {
               <a
                 href={`tel:${PROFILE.phone}`}
                 data-cursor="link"
-                className="flex items-center gap-3 text-slate-200 hover:text-cyan-300 transition-colors"
+                className="flex items-center gap-3 text-[#17181c] hover:text-[#154239] transition-colors"
               >
-                <Phone className="h-4 w-4 text-cyan-400 shrink-0" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#154239] shrink-0" aria-hidden="true" />
                 <span className="font-mono text-xs sm:text-sm tabular-nums">{PROFILE.phone}</span>
               </a>
 
-              <div className="flex items-start gap-3 text-slate-300">
-                <MapPin className="mt-0.5 h-4 w-4 text-violet-400 shrink-0" aria-hidden="true" />
+              <div className="flex items-start gap-3 text-[#3a3d45]">
+                <MapPin className="mt-0.5 h-4 w-4 text-[#9b672d] shrink-0" aria-hidden="true" />
                 <div>
-                  <p>{PROFILE.location}</p>
-                  <p className="mt-0.5 text-xs text-slate-400">{PROFILE.relocationNote}</p>
+                  <p className="font-medium text-[#17181c]">{PROFILE.location}</p>
+                  <p className="mt-0.5 text-xs text-[#50545d]">{PROFILE.relocationNote}</p>
                 </div>
               </div>
             </div>
@@ -112,7 +112,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="button"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/14 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/45 hover:text-white transition-colors"
+                className="btn-editorial-secondary inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 <span>GitHub</span>
@@ -122,7 +122,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="button"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/14 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/45 hover:text-white transition-colors"
+                className="btn-editorial-secondary inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold"
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
                 <span>LinkedIn</span>
@@ -132,7 +132,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="button"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/14 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/45 hover:text-white transition-colors"
+                className="btn-editorial-secondary inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold"
               >
                 <Code2 className="h-4 w-4" aria-hidden="true" />
                 <span>LeetCode</span>
@@ -141,7 +141,7 @@ export function ContactSection() {
                 href={PROFILE.resumeUrl}
                 download={PROFILE.resumeFileName}
                 data-cursor="button"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#00d4ff]/45 bg-[#00d4ff]/12 px-3.5 py-2 text-xs font-semibold text-cyan-200 hover:bg-[#00d4ff]/20 transition-colors"
+                className="btn-editorial-primary inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold"
               >
                 <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
                 <span>Resume PDF</span>
@@ -149,26 +149,26 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right column: validated message form */}
+          {/* Right column: editorial inquiry form */}
           <div className="lg:col-span-7">
-            <div className="panel-glass rounded-2xl p-6 sm:p-8">
+            <div className="editorial-panel rounded-[6px] p-6 sm:p-9">
               {submitted ? (
                 <div className="space-y-4 py-6" role="status">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-400/15 text-cyan-300">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] bg-[#154239] text-[#faf8f4]">
                     <Check className="h-5 w-5" />
                   </div>
-                  <h3 className="font-display text-2xl font-semibold text-white">
+                  <h3 className="font-display text-2xl font-semibold text-[#17181c]">
                     Message drafted for {PROFILE.displayName}
                   </h3>
-                  <p className="text-sm leading-relaxed text-slate-300">
-                    Thank you, {submitted.name}. Click below to launch your email client with your pre-filled message addressed to{' '}
-                    <span className="font-mono text-cyan-300">{PROFILE.email}</span>.
+                  <p className="text-sm leading-relaxed text-[#3a3d45]">
+                    Thank you, {submitted.name}. Use the link below to open your email client with your pre-filled message addressed to{' '}
+                    <span className="font-mono font-medium text-[#154239]">{PROFILE.email}</span>.
                   </p>
                   <div className="flex flex-wrap gap-3 pt-2">
                     <a
                       href={submitted.mailto}
                       data-cursor="button"
-                      className="inline-flex items-center gap-2 rounded-lg border border-[#00d4ff]/50 bg-[#00d4ff]/18 px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#00d4ff]/28 transition-colors"
+                      className="btn-editorial-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold"
                     >
                       <span>Open Email Client</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function ContactSection() {
                       type="button"
                       onClick={() => setSubmitted(null)}
                       data-cursor="button"
-                      className="rounded-lg border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors"
+                      className="btn-editorial-secondary px-5 py-2.5 text-sm font-semibold"
                     >
                       Send Another Message
                     </button>
@@ -187,7 +187,7 @@ export function ContactSection() {
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300">
+                      <label htmlFor="contact-name" className="block text-xs font-semibold text-[#17181c]">
                         Your Name
                       </label>
                       <input
@@ -202,17 +202,17 @@ export function ContactSection() {
                         }}
                         aria-invalid={Boolean(errors.name)}
                         placeholder="Aarav Sharma"
-                        className="mt-2 w-full rounded-xl border border-white/12 bg-[#070b14] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none transition-colors"
+                        className="mt-2 w-full rounded-[4px] border border-[#17181c]/20 bg-white px-4 py-3 text-sm text-[#17181c] placeholder:text-[#868a93] focus:border-[#154239] focus:outline-none transition-colors"
                       />
                       {errors.name && (
-                        <p className="mt-1.5 text-xs text-rose-300" role="alert">
+                        <p className="mt-1.5 text-xs font-medium text-[#9e2a2b]" role="alert">
                           {errors.name}
                         </p>
                       )}
                     </div>
 
                     <div>
-                      <label htmlFor="contact-email" className="block text-xs font-medium text-slate-300">
+                      <label htmlFor="contact-email" className="block text-xs font-semibold text-[#17181c]">
                         Email Address
                       </label>
                       <input
@@ -227,10 +227,10 @@ export function ContactSection() {
                         }}
                         aria-invalid={Boolean(errors.email)}
                         placeholder="you@company.com"
-                        className="mt-2 w-full rounded-xl border border-white/12 bg-[#070b14] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none transition-colors"
+                        className="mt-2 w-full rounded-[4px] border border-[#17181c]/20 bg-white px-4 py-3 text-sm text-[#17181c] placeholder:text-[#868a93] focus:border-[#154239] focus:outline-none transition-colors"
                       />
                       {errors.email && (
-                        <p className="mt-1.5 text-xs text-rose-300" role="alert">
+                        <p className="mt-1.5 text-xs font-medium text-[#9e2a2b]" role="alert">
                           {errors.email}
                         </p>
                       )}
@@ -238,7 +238,7 @@ export function ContactSection() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-subject" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="contact-subject" className="block text-xs font-semibold text-[#17181c]">
                       Subject (Optional)
                     </label>
                     <input
@@ -248,12 +248,12 @@ export function ContactSection() {
                       value={values.subject}
                       onChange={(e) => setValues((v) => ({ ...v, subject: e.target.value }))}
                       placeholder="Software Engineer Opportunity"
-                      className="mt-2 w-full rounded-xl border border-white/12 bg-[#070b14] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none transition-colors"
+                      className="mt-2 w-full rounded-[4px] border border-[#17181c]/20 bg-white px-4 py-3 text-sm text-[#17181c] placeholder:text-[#868a93] focus:border-[#154239] focus:outline-none transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="contact-message" className="block text-xs font-semibold text-[#17181c]">
                       Message
                     </label>
                     <textarea
@@ -267,23 +267,23 @@ export function ContactSection() {
                       }}
                       aria-invalid={Boolean(errors.message)}
                       placeholder="Share details about the role, project, or collaboration..."
-                      className="mt-2 w-full resize-none rounded-xl border border-white/12 bg-[#070b14] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none transition-colors"
+                      className="mt-2 w-full resize-none rounded-[4px] border border-[#17181c]/20 bg-white px-4 py-3 text-sm text-[#17181c] placeholder:text-[#868a93] focus:border-[#154239] focus:outline-none transition-colors"
                     />
                     {errors.message && (
-                      <p className="mt-1.5 text-xs text-rose-300" role="alert">
+                      <p className="mt-1.5 text-xs font-medium text-[#9e2a2b]" role="alert">
                         {errors.message}
                       </p>
                     )}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[#50545d]">
                       Opens your email client directly with no third-party data storage.
                     </p>
                     <button
                       type="submit"
                       data-cursor="button"
-                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00d4ff] to-[#8b5cf6] px-6 py-3 text-sm font-semibold text-[#05070d] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                      className="btn-editorial-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold"
                     >
                       <Send className="h-4 w-4" aria-hidden="true" />
                       <span>Prepare Email</span>

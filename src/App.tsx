@@ -63,11 +63,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#05070d] text-[#f1f5f9]">
-        {/* Persistent ambient Three.js WebGL scene */}
+      <div className="relative min-h-screen bg-[#f4f1ea] text-[#17181c]">
+        {/* Persistent ambient Three.js sculptural orrery */}
         <CyberScene />
 
-        {/* Desktop-only fluid custom cursor */}
+        {/* Desktop-only custom cursor */}
         <CustomCursor />
 
         {/* Clean 3-zone top navigation bar */}
@@ -81,36 +81,37 @@ export default function App() {
           >
             <div className="mx-auto w-full max-w-6xl px-6 lg:px-8">
               <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
-                {/* Left Column: Identity & Actions */}
+                {/* Left Column */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                   className="lg:col-span-6"
                 >
-                  <p className="text-sm font-medium text-cyan-300">{PROFILE.availability}</p>
+                  <p className="text-sm font-semibold text-[#9b672d]">{PROFILE.availability}</p>
 
-                  <h1 className="mt-4 font-display text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-[4rem] lg:leading-[1.06]">
-                    <span className="accent-gradient-text">{PROFILE.displayName}</span>
+                  <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight text-[#17181c] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.03]">
+                    {PROFILE.displayName}
                   </h1>
 
-                  <p className="mt-3 font-display text-xl font-medium text-slate-200 sm:text-2xl">
+                  <p className="mt-3 font-display text-xl font-medium text-[#154239] sm:text-2xl">
                     {PROFILE.designation}
                   </p>
 
-                  <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-[1.05rem]">
+                  <p className="mt-5 max-w-xl text-base leading-relaxed text-[#3a3d45] sm:text-[1.05rem]">
                     {PROFILE.heroHeadline} {PROFILE.heroSummary}
                   </p>
 
-                  <p className="mt-5 font-mono text-xs tracking-wide text-slate-400">
+                  <p className="mt-5 font-mono text-xs tracking-wide text-[#50545d]">
                     {PROFILE.heroTags.join(' · ')}
                   </p>
 
+                  {/* Sharp, grounded, non-AI architectural buttons */}
                   <div className="mt-8 flex flex-wrap items-center gap-4">
                     <a
                       href="#projects"
                       data-cursor="button"
-                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00d4ff] to-[#8b5cf6] px-6 py-3.5 text-sm font-semibold text-[#05070d] shadow-[0_12px_36px_-10px_rgba(0,212,255,0.45)] transition-transform hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
+                      className="btn-editorial-primary inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold whitespace-nowrap"
                     >
                       <span>View My Work</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -119,20 +120,20 @@ export default function App() {
                     <a
                       href="#contact"
                       data-cursor="button"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-white/10 whitespace-nowrap"
+                      className="btn-editorial-secondary inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold whitespace-nowrap"
                     >
                       <span>Contact Me</span>
                     </a>
                   </div>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-6 text-sm text-slate-400">
+                  <div className="mt-8 flex flex-wrap items-center gap-6 text-sm font-medium text-[#50545d]">
                     <a
                       href={PROFILE.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor="link"
                       aria-label="GitHub profile"
-                      className="inline-flex items-center gap-2 hover:text-cyan-300 transition-colors"
+                      className="inline-flex items-center gap-2 hover:text-[#154239] transition-colors"
                     >
                       <Github className="h-4 w-4" aria-hidden="true" />
                       <span>GitHub</span>
@@ -143,7 +144,7 @@ export default function App() {
                       rel="noopener noreferrer"
                       data-cursor="link"
                       aria-label="LinkedIn profile"
-                      className="inline-flex items-center gap-2 hover:text-cyan-300 transition-colors"
+                      className="inline-flex items-center gap-2 hover:text-[#154239] transition-colors"
                     >
                       <Linkedin className="h-4 w-4" aria-hidden="true" />
                       <span>LinkedIn</span>
@@ -154,7 +155,7 @@ export default function App() {
                       rel="noopener noreferrer"
                       data-cursor="link"
                       aria-label="LeetCode profile"
-                      className="inline-flex items-center gap-2 hover:text-cyan-300 transition-colors"
+                      className="inline-flex items-center gap-2 hover:text-[#154239] transition-colors"
                     >
                       <Code2 className="h-4 w-4" aria-hidden="true" />
                       <span>LeetCode</span>
@@ -162,31 +163,31 @@ export default function App() {
                   </div>
                 </motion.div>
 
-                {/* Right Column: Signature Dual-Identity Spotlight Reveal */}
+                {/* Right Column: Dual-Identity Portrait Spotlight */}
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.96, y: 18 }}
+                  initial={{ opacity: 0, scale: 0.97, y: 16 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  transition={{ duration: 0.72, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.68, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                   className="lg:col-span-6"
                 >
                   <PortraitReveal />
                 </motion.div>
               </div>
 
-              {/* Full-width verified metrics strip below hero split */}
+              {/* Verified metrics strip below hero split */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 md:grid-cols-4"
+                transition={{ duration: 0.55, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-16 grid grid-cols-2 gap-6 border-t border-[#17181c]/14 pt-8 md:grid-cols-4"
               >
                 {HERO_METRICS.map((metric) => (
                   <div key={metric.label} className="space-y-1">
-                    <p className="font-display text-2xl font-semibold tabular-nums text-white sm:text-3xl">
+                    <p className="font-display text-3xl font-semibold tabular-nums text-[#154239] sm:text-[2.1rem]">
                       {metric.value}
                     </p>
-                    <p className="text-sm font-medium text-slate-300">{metric.label}</p>
-                    <p className="text-xs text-slate-400">{metric.detail}</p>
+                    <p className="text-sm font-semibold text-[#17181c]">{metric.label}</p>
+                    <p className="text-xs text-[#50545d]">{metric.detail}</p>
                   </div>
                 ))}
               </motion.div>
@@ -202,25 +203,24 @@ export default function App() {
             <div className="mx-auto max-w-6xl px-6 lg:px-8">
               <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
                 <motion.div
-                  initial={{ opacity: 0, y: 22 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={REVEAL_VIEWPORT}
-                  transition={{ duration: 0.55 }}
+                  transition={{ duration: 0.5 }}
                   className="lg:col-span-5"
                 >
-                  <p className="text-sm font-medium text-cyan-300">About Me</p>
-                  <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                  <p className="text-sm font-semibold text-[#9b672d]">About Me</p>
+                  <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#17181c] sm:text-4xl">
                     Engineering reliable systems behind expressive interfaces.
                   </h2>
-                  <p className="mt-5 text-base leading-relaxed text-slate-300">
+                  <p className="mt-5 text-base leading-relaxed text-[#3a3d45]">
                     {PROFILE.aboutOverview}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-400">
+                  <p className="mt-4 text-sm leading-relaxed text-[#50545d]">
                     {PROFILE.resumeSummaryNote}
                   </p>
 
-                  {/* Grounded secondary character showcase */}
-                  <div className="mt-8 overflow-hidden rounded-2xl border border-white/12 bg-[#0b0f1a]">
+                  <div className="mt-8 overflow-hidden rounded-[6px] border border-[#17181c]/14 bg-[#2a2d32] shadow-[0_18px_40px_-24px_rgba(23,24,28,0.35)]">
                     <div className="relative aspect-[4/3] w-full overflow-hidden">
                       {!aboutImgFailed ? (
                         <img
@@ -232,22 +232,22 @@ export default function App() {
                           className="h-full w-full object-cover object-[50%_20%]"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0f1629] to-[#05070d]">
-                          <span className="font-display text-lg text-slate-200">{PROFILE.fullName}</span>
+                        <div className="flex h-full w-full items-center justify-center bg-[#154239]">
+                          <span className="font-display text-lg text-[#faf8f4]">{PROFILE.fullName}</span>
                         </div>
                       )}
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
                         style={{
-                          background: 'linear-gradient(to top, rgba(5,7,13,0.92), transparent)',
+                          background: 'linear-gradient(to top, rgba(20,22,26,0.88), transparent)',
                         }}
                       />
                       <div className="absolute inset-x-0 bottom-0 px-5 pb-4">
-                        <p className="font-display text-sm font-semibold text-white">
+                        <p className="font-display text-sm font-semibold text-[#faf8f4]">
                           {PROFILE.fullName}
                         </p>
-                        <p className="text-xs text-slate-300">
+                        <p className="text-xs text-[#e5dfd3]">
                           {PROFILE.location}
                         </p>
                       </div>
@@ -259,19 +259,19 @@ export default function App() {
                   {ABOUT_HIGHLIGHTS.map((item, idx) => (
                     <motion.article
                       key={item.index}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 18 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={REVEAL_VIEWPORT}
-                      transition={{ duration: 0.45, delay: idx * 0.06 }}
-                      className="panel-glass-interactive rounded-2xl p-6"
+                      transition={{ duration: 0.42, delay: idx * 0.05 }}
+                      className="editorial-card rounded-[6px] p-6"
                     >
-                      <span className="font-mono text-xs font-medium text-cyan-300">
+                      <span className="font-mono text-xs font-medium text-[#9b672d]">
                         {item.index}.
                       </span>
-                      <h3 className="mt-3 font-display text-lg font-semibold text-white">
+                      <h3 className="mt-3 font-display text-lg font-semibold text-[#17181c]">
                         {item.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#3a3d45]">
                         {item.description}
                       </p>
                     </motion.article>
@@ -295,11 +295,11 @@ export default function App() {
                 transition={{ duration: 0.5 }}
                 className="max-w-2xl"
               >
-                <p className="text-sm font-medium text-cyan-300">Technical Skills</p>
-                <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                <p className="text-sm font-semibold text-[#9b672d]">Technical Skills</p>
+                <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#17181c] sm:text-4xl">
                   Built across full-stack engineering, AI systems, and core CS.
                 </h2>
-                <p className="mt-4 text-base text-slate-300">
+                <p className="mt-4 text-base text-[#3a3d45]">
                   Production tools and computer science foundations drawn directly from my engineering projects, internships, and resume.
                 </p>
               </motion.div>
@@ -307,33 +307,33 @@ export default function App() {
               <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {SKILL_GROUPS.map((group, idx) => {
                   const Icon = SKILL_ICON_MAP[group.id];
-                  const accentClass =
+                  const iconStyle =
                     group.accent === 'purple'
-                      ? 'text-violet-300 border-violet-400/30 bg-violet-500/12'
+                      ? 'text-[#9b672d] border-[#9b672d]/30 bg-[#9b672d]/8'
                       : group.accent === 'blue'
-                        ? 'text-sky-300 border-sky-400/30 bg-sky-500/12'
-                        : 'text-cyan-300 border-cyan-400/30 bg-cyan-500/12';
+                        ? 'text-[#2c4a52] border-[#2c4a52]/28 bg-[#2c4a52]/8'
+                        : 'text-[#154239] border-[#154239]/28 bg-[#154239]/8';
 
                   return (
                     <motion.article
                       key={group.id}
-                      initial={{ opacity: 0, y: 22 }}
+                      initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={REVEAL_VIEWPORT}
-                      transition={{ duration: 0.45, delay: idx * 0.05 }}
-                      className="group panel-glass-interactive flex flex-col rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-1"
+                      transition={{ duration: 0.42, delay: idx * 0.04 }}
+                      className="editorial-card flex flex-col rounded-[6px] p-6 hover:-translate-y-0.5"
                     >
-                      <div className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${accentClass}`}>
+                      <div className={`inline-flex h-10 w-10 items-center justify-center rounded-[4px] border ${iconStyle}`}>
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <h3 className="mt-5 font-display text-xl font-semibold text-white">
+                      <h3 className="mt-5 font-display text-xl font-semibold text-[#17181c]">
                         {group.category}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                      <p className="mt-2 text-sm leading-relaxed text-[#50545d]">
                         {group.summary}
                       </p>
-                      <div className="mt-5 flex-1 border-t border-white/8 pt-4">
-                        <p className="font-mono text-xs leading-7 text-slate-200">
+                      <div className="mt-5 flex-1 border-t border-[#17181c]/10 pt-4">
+                        <p className="font-mono text-xs leading-7 text-[#26282e]">
                           {group.skills.join(' · ')}
                         </p>
                       </div>
@@ -359,20 +359,20 @@ export default function App() {
                   transition={{ duration: 0.5 }}
                   className="max-w-2xl"
                 >
-                  <p className="text-sm font-medium text-cyan-300">Selected Projects</p>
-                  <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                  <p className="text-sm font-semibold text-[#9b672d]">Selected Projects</p>
+                  <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#17181c] sm:text-4xl">
                     Real systems shipped across hackathons, internships, and research.
                   </h2>
                 </motion.div>
 
-                <p className="font-mono text-xs tabular-nums text-slate-400">
+                <p className="font-mono text-xs tabular-nums text-[#50545d]">
                   Showing {visibleProjects.length} of {PROJECTS.length} projects
                 </p>
               </div>
 
-              {/* Interactive segmented category filter tabs */}
+              {/* Clean editorial bottom-underline filter tabs */}
               <div
-                className="mt-8 flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#0a0f1c]/88 p-1.5 w-fit max-w-full"
+                className="mt-8 flex flex-wrap items-center gap-6 border-b border-[#17181c]/14"
                 role="tablist"
                 aria-label="Filter projects by category"
               >
@@ -386,13 +386,17 @@ export default function App() {
                       aria-selected={isActive}
                       onClick={() => setSelectedCategory(category)}
                       data-cursor="button"
-                      className={`whitespace-nowrap shrink-0 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
-                        isActive
-                          ? 'bg-gradient-to-r from-[#00d4ff]/20 to-[#8b5cf6]/25 text-white border border-[#00d4ff]/45'
-                          : 'text-slate-400 hover:text-white border border-transparent'
+                      className={`relative whitespace-nowrap shrink-0 pb-3 text-sm font-semibold transition-colors ${
+                        isActive ? 'text-[#154239]' : 'text-[#50545d] hover:text-[#17181c]'
                       }`}
                     >
                       {category}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-x-0 -bottom-px h-[2px] bg-[#154239] transition-opacity ${
+                          isActive ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      />
                     </button>
                   );
                 })}
@@ -403,10 +407,10 @@ export default function App() {
                   <motion.div
                     key={project.id}
                     layout
-                    initial={{ opacity: 0, y: 18 }}
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={REVEAL_VIEWPORT}
-                    transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.24) }}
+                    transition={{ duration: 0.38, delay: Math.min(idx * 0.04, 0.2) }}
                   >
                     <ProjectCard project={project} onSelect={setActiveProject} />
                   </motion.div>
@@ -429,8 +433,8 @@ export default function App() {
                 transition={{ duration: 0.5 }}
                 className="max-w-2xl"
               >
-                <p className="text-sm font-medium text-cyan-300">Experience &amp; Education</p>
-                <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                <p className="text-sm font-semibold text-[#9b672d]">Experience &amp; Education</p>
+                <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#17181c] sm:text-4xl">
                   Academic rigor paired with production engineering.
                 </h2>
               </motion.div>
@@ -438,37 +442,37 @@ export default function App() {
               <div className="mt-12 grid gap-10 lg:grid-cols-2">
                 {/* Experience Timeline */}
                 <div>
-                  <div className="flex items-center gap-2.5 text-slate-200">
-                    <Briefcase className="h-5 w-5 text-cyan-400" aria-hidden="true" />
-                    <h3 className="font-display text-xl font-semibold">Experience</h3>
+                  <div className="flex items-center gap-2.5 text-[#17181c]">
+                    <Briefcase className="h-5 w-5 text-[#154239]" aria-hidden="true" />
+                    <h3 className="font-display text-2xl font-semibold">Experience</h3>
                   </div>
 
-                  <div className="relative mt-6 space-y-6 pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-gradient-to-b before:from-cyan-400/60 before:via-violet-500/40 before:to-transparent">
+                  <div className="relative mt-6 space-y-6 pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-[#154239]/28">
                     {EXPERIENCE.map((item) => (
-                      <article key={item.id} className="panel-glass relative rounded-2xl p-6">
+                      <article key={item.id} className="editorial-card relative rounded-[6px] p-6">
                         <span
                           aria-hidden="true"
-                          className="absolute -left-[22px] top-7 h-3 w-3 rounded-full border-2 border-[#05070d] bg-cyan-400"
+                          className="absolute -left-[22px] top-7 h-3 w-3 rounded-full border-2 border-[#f4f1ea] bg-[#154239]"
                         />
-                        <p className="font-mono text-xs tabular-nums text-cyan-300">
+                        <p className="font-mono text-xs font-medium tabular-nums text-[#9b672d]">
                           {item.period} · {item.focus}
                         </p>
-                        <h4 className="mt-2 font-display text-lg font-semibold text-white">
+                        <h4 className="mt-2 font-display text-xl font-semibold text-[#17181c]">
                           {item.role} — {item.company}
                         </h4>
-                        <p className="mt-0.5 text-xs text-slate-400">{item.location}</p>
+                        <p className="mt-0.5 text-xs text-[#50545d]">{item.location}</p>
 
-                        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
+                        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[#3a3d45]">
                           {item.contributions.map((bullet) => (
                             <li key={bullet} className="flex gap-2.5">
-                              <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400" />
+                              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#154239]/60" />
                               <span>{bullet}</span>
                             </li>
                           ))}
                         </ul>
 
-                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/8 pt-3">
-                          <p className="font-mono text-[11px] text-slate-400">
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#17181c]/10 pt-3">
+                          <p className="font-mono text-[11px] text-[#50545d]">
                             {item.skills.join(' · ')}
                           </p>
                           {item.linkedinUrl && (
@@ -477,7 +481,7 @@ export default function App() {
                               target="_blank"
                               rel="noopener noreferrer"
                               data-cursor="link"
-                              className="inline-flex items-center gap-1 text-xs font-medium text-cyan-300 hover:text-white transition-colors whitespace-nowrap"
+                              className="inline-flex items-center gap-1 border-b border-[#154239]/35 pb-0.5 text-xs font-semibold text-[#154239] hover:border-[#154239] transition-colors whitespace-nowrap"
                             >
                               <span>Internship post</span>
                               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -491,32 +495,32 @@ export default function App() {
 
                 {/* Education Timeline */}
                 <div>
-                  <div className="flex items-center gap-2.5 text-slate-200">
-                    <GraduationCap className="h-5 w-5 text-violet-400" aria-hidden="true" />
-                    <h3 className="font-display text-xl font-semibold">Education</h3>
+                  <div className="flex items-center gap-2.5 text-[#17181c]">
+                    <GraduationCap className="h-5 w-5 text-[#9b672d]" aria-hidden="true" />
+                    <h3 className="font-display text-2xl font-semibold">Education</h3>
                   </div>
 
-                  <div className="relative mt-6 space-y-6 pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-gradient-to-b before:from-violet-400/60 before:via-cyan-500/40 before:to-transparent">
+                  <div className="relative mt-6 space-y-6 pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-[#9b672d]/32">
                     {EDUCATION.map((edu) => (
-                      <article key={edu.id} className="panel-glass relative rounded-2xl p-6">
+                      <article key={edu.id} className="editorial-card relative rounded-[6px] p-6">
                         <span
                           aria-hidden="true"
-                          className="absolute -left-[22px] top-7 h-3 w-3 rounded-full border-2 border-[#05070d] bg-violet-400"
+                          className="absolute -left-[22px] top-7 h-3 w-3 rounded-full border-2 border-[#f4f1ea] bg-[#9b672d]"
                         />
-                        <p className="font-mono text-xs tabular-nums text-violet-300">
+                        <p className="font-mono text-xs font-medium tabular-nums text-[#154239]">
                           {edu.period} · {edu.score}
                         </p>
-                        <h4 className="mt-2 font-display text-lg font-semibold text-white">
+                        <h4 className="mt-2 font-display text-xl font-semibold text-[#17181c]">
                           {edu.degree}
                         </h4>
-                        <p className="mt-1 text-sm text-slate-300">
+                        <p className="mt-1 text-sm text-[#3a3d45]">
                           {edu.institution} · {edu.location}
                         </p>
 
                         {edu.coursework && (
-                          <div className="mt-4 border-t border-white/8 pt-3.5">
-                            <p className="text-xs font-medium text-slate-400">Core Coursework</p>
-                            <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-slate-300">
+                          <div className="mt-4 border-t border-[#17181c]/10 pt-3.5">
+                            <p className="text-xs font-semibold text-[#50545d]">Core Coursework</p>
+                            <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-[#3a3d45]">
                               {edu.coursework.join(' · ')}
                             </p>
                           </div>
@@ -529,9 +533,9 @@ export default function App() {
 
               {/* Honors, Achievements & Certifications */}
               <div className="mt-16">
-                <div className="flex items-center gap-2.5 text-slate-200">
-                  <Award className="h-5 w-5 text-cyan-400" aria-hidden="true" />
-                  <h3 className="font-display text-xl font-semibold">
+                <div className="flex items-center gap-2.5 text-[#17181c]">
+                  <Award className="h-5 w-5 text-[#154239]" aria-hidden="true" />
+                  <h3 className="font-display text-2xl font-semibold">
                     Honors, Achievements &amp; Certifications
                   </h3>
                 </div>
@@ -540,14 +544,14 @@ export default function App() {
                   {ACHIEVEMENTS.map((ach) => (
                     <article
                       key={ach.id}
-                      className="panel-glass-interactive flex flex-col justify-between rounded-2xl p-6"
+                      className="editorial-card flex flex-col justify-between rounded-[6px] p-6"
                     >
                       <div>
-                        <p className="text-xs font-medium text-cyan-300">{ach.tag}</p>
-                        <h4 className="mt-2 font-display text-base font-semibold text-white">
+                        <p className="text-xs font-semibold text-[#9b672d]">{ach.tag}</p>
+                        <h4 className="mt-2 font-display text-lg font-semibold text-[#17181c]">
                           {ach.title}
                         </h4>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-300">{ach.detail}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-[#3a3d45]">{ach.detail}</p>
                       </div>
                       {ach.url && (
                         <a
@@ -555,7 +559,7 @@ export default function App() {
                           target="_blank"
                           rel="noopener noreferrer"
                           data-cursor="link"
-                          className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-cyan-300 transition-colors w-fit"
+                          className="mt-4 inline-flex w-fit items-center gap-1 border-b border-[#154239]/35 pb-0.5 text-xs font-semibold text-[#154239] hover:border-[#154239] transition-colors"
                         >
                           <span>{ach.urlLabel ?? 'View link'}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -576,9 +580,9 @@ export default function App() {
           <ContactSection />
         </main>
 
-        {/* Minimal quiet footer */}
-        <footer className="relative z-10 border-t border-white/10 bg-[#05070d]/92 py-10">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-slate-400 sm:flex-row lg:px-8">
+        {/* Quiet editorial footer */}
+        <footer className="relative z-10 border-t border-[#17181c]/12 bg-[#ebe6db]/85 py-10">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs font-medium text-[#50545d] sm:flex-row lg:px-8">
             <p>© {new Date().getFullYear()} {PROFILE.fullName} · {PROFILE.brand}</p>
             <div className="flex items-center gap-6">
               <a
@@ -586,7 +590,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="link"
-                className="hover:text-white transition-colors"
+                className="hover:text-[#17181c] transition-colors"
               >
                 GitHub
               </a>
@@ -595,7 +599,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="link"
-                className="hover:text-white transition-colors"
+                className="hover:text-[#17181c] transition-colors"
               >
                 LinkedIn
               </a>
@@ -604,7 +608,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="link"
-                className="hover:text-white transition-colors"
+                className="hover:text-[#17181c] transition-colors"
               >
                 LeetCode
               </a>
@@ -612,7 +616,7 @@ export default function App() {
                 href="#home"
                 data-cursor="link"
                 aria-label="Back to top"
-                className="inline-flex items-center gap-1 text-cyan-300 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 text-[#154239] hover:text-[#17181c] transition-colors"
               >
                 <span>Top</span>
                 <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -621,7 +625,6 @@ export default function App() {
           </div>
         </footer>
 
-        {/* Fullscreen project case study dialog */}
         <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
       </div>
     </MotionConfig>

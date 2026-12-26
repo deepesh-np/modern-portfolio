@@ -50,8 +50,8 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#05070d]/92 border-b border-white/10'
-          : 'bg-[#05070d]/60 border-b border-transparent'
+          ? 'bg-[#f4f1ea]/96 border-b border-[#17181c]/12'
+          : 'bg-[#f4f1ea]/72 border-b border-transparent'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6 lg:px-8">
@@ -59,7 +59,7 @@ export function Navbar() {
         <a
           href="#home"
           data-cursor="link"
-          className="font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-cyan-300 transition-colors"
+          className="font-display text-xl font-semibold tracking-tight text-[#17181c] whitespace-nowrap shrink-0 hover:text-[#154239] transition-colors"
         >
           {PROFILE.brand}
         </a>
@@ -75,13 +75,13 @@ export function Navbar() {
                 data-cursor="link"
                 aria-current={isActive ? 'true' : undefined}
                 className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
-                  isActive ? 'text-white' : 'text-slate-400 hover:text-slate-100'
+                  isActive ? 'text-[#154239]' : 'text-[#50545d] hover:text-[#17181c]'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#00d4ff] to-[#8b5cf6] transition-opacity duration-200 ${
+                  className={`absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#154239] transition-opacity duration-200 ${
                     isActive ? 'opacity-100' : 'opacity-0'
                   }`}
                 />
@@ -90,13 +90,13 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: Single primary action (+ mobile menu trigger) */}
+        {/* Zone 3: Sharp architectural Resume button + mobile drawer toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href={PROFILE.resumeUrl}
             download={PROFILE.resumeFileName}
             data-cursor="button"
-            className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-[#00d4ff]/45 bg-[#00d4ff]/12 px-4 py-2 text-xs font-semibold text-cyan-200 whitespace-nowrap shrink-0 transition-colors hover:bg-[#00d4ff]/20 hover:text-white"
+            className="btn-editorial-secondary hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0"
           >
             <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Resume</span>
@@ -108,7 +108,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 md:hidden hover:bg-white/10 transition-colors"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#17181c]/20 bg-[#faf8f4] text-[#17181c] md:hidden hover:bg-[#17181c] hover:text-[#faf8f4] transition-colors"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -119,14 +119,14 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden border-t border-white/10 bg-[#080c16]/98 px-6 pb-6 pt-4"
+          className="md:hidden border-t border-[#17181c]/12 bg-[#faf8f4] px-6 pb-6 pt-4"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             <a
               href="#home"
               onClick={() => setMobileOpen(false)}
-              className={`rounded-lg px-3 py-3 text-base font-medium ${
-                activeId === 'home' ? 'bg-white/8 text-cyan-300' : 'text-slate-300 hover:bg-white/5'
+              className={`rounded-[4px] px-3 py-3 text-base font-medium ${
+                activeId === 'home' ? 'bg-[#154239]/8 text-[#154239]' : 'text-[#50545d] hover:bg-[#17181c]/5'
               }`}
             >
               Home
@@ -136,8 +136,8 @@ export function Navbar() {
                 key={item.id}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`rounded-lg px-3 py-3 text-base font-medium ${
-                  activeId === item.id ? 'bg-white/8 text-cyan-300' : 'text-slate-300 hover:bg-white/5'
+                className={`rounded-[4px] px-3 py-3 text-base font-medium ${
+                  activeId === item.id ? 'bg-[#154239]/8 text-[#154239]' : 'text-[#50545d] hover:bg-[#17181c]/5'
                 }`}
               >
                 {item.label}
@@ -147,7 +147,7 @@ export function Navbar() {
               href={PROFILE.resumeUrl}
               download={PROFILE.resumeFileName}
               onClick={() => setMobileOpen(false)}
-              className="mt-3 inline-flex items-center justify-center gap-2 rounded-lg border border-[#00d4ff]/45 bg-[#00d4ff]/14 px-4 py-3 text-sm font-semibold text-cyan-100"
+              className="btn-editorial-primary mt-3 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold"
             >
               <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
               <span>Download Resume</span>

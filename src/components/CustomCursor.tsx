@@ -20,7 +20,7 @@ export function CustomCursor() {
     document.documentElement.classList.add('has-custom-cursor');
 
     const pointer = { x: -100, y: -100, visible: false };
-    const ring = { x: -100, y: -100, size: 32, targetSize: 32 };
+    const ring = { x: -100, y: -100, size: 30, targetSize: 30 };
     let variant: CursorVariant = 'default';
     let rafId = 0;
     let lastTime = performance.now();
@@ -34,28 +34,28 @@ export function CustomCursor() {
 
       if (variant === 'project') {
         ring.targetSize = 72;
-        ringEl.style.borderColor = 'rgba(0, 212, 255, 0.9)';
-        ringEl.style.backgroundColor = 'rgba(11, 15, 26, 0.78)';
+        ringEl.style.borderColor = '#154239';
+        ringEl.style.backgroundColor = 'rgba(21, 66, 57, 0.92)';
         labelEl.textContent = 'View';
         labelEl.style.opacity = '1';
       } else if (variant === 'button') {
-        ring.targetSize = 52;
-        ringEl.style.borderColor = 'rgba(139, 92, 246, 0.88)';
-        ringEl.style.backgroundColor = 'rgba(139, 92, 246, 0.12)';
+        ring.targetSize = 48;
+        ringEl.style.borderColor = '#9b672d';
+        ringEl.style.backgroundColor = 'rgba(155, 103, 45, 0.1)';
         labelEl.style.opacity = '0';
       } else if (variant === 'link') {
-        ring.targetSize = 44;
-        ringEl.style.borderColor = 'rgba(0, 212, 255, 0.82)';
-        ringEl.style.backgroundColor = 'rgba(0, 212, 255, 0.08)';
+        ring.targetSize = 42;
+        ringEl.style.borderColor = '#154239';
+        ringEl.style.backgroundColor = 'rgba(21, 66, 57, 0.08)';
         labelEl.style.opacity = '0';
       } else if (variant === 'reveal') {
-        ring.targetSize = 42;
-        ringEl.style.borderColor = 'rgba(125, 211, 252, 0.75)';
-        ringEl.style.backgroundColor = 'transparent';
+        ring.targetSize = 40;
+        ringEl.style.borderColor = '#faf8f4';
+        ringEl.style.backgroundColor = 'rgba(23, 24, 28, 0.16)';
         labelEl.style.opacity = '0';
       } else {
-        ring.targetSize = 32;
-        ringEl.style.borderColor = 'rgba(0, 212, 255, 0.55)';
+        ring.targetSize = 30;
+        ringEl.style.borderColor = 'rgba(21, 66, 57, 0.55)';
         ringEl.style.backgroundColor = 'transparent';
         labelEl.style.opacity = '0';
       }
@@ -85,18 +85,6 @@ export function CustomCursor() {
       pointer.visible = false;
     };
 
-    const onDown = () => {
-      if (ringRef.current) {
-        ringRef.current.style.boxShadow = '0 0 20px rgba(0, 212, 255, 0.45)';
-      }
-    };
-
-    const onUp = () => {
-      if (ringRef.current) {
-        ringRef.current.style.boxShadow = '0 0 14px rgba(139, 92, 246, 0.2)';
-      }
-    };
-
     const tick = (now: number) => {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
@@ -112,6 +100,7 @@ export function CustomCursor() {
       if (dotEl) {
         dotEl.style.opacity = pointer.visible && variant !== 'project' ? '1' : '0';
         dotEl.style.transform = `translate3d(${pointer.x - 3}px, ${pointer.y - 3}px, 0)`;
+        dotEl.style.backgroundColor = variant === 'reveal' ? '#faf8f4' : '#154239';
       }
 
       if (ringEl) {
@@ -126,8 +115,6 @@ export function CustomCursor() {
 
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave);
-    window.addEventListener('pointerdown', onDown, { passive: true });
-    window.addEventListener('pointerup', onUp, { passive: true });
     rafId = requestAnimationFrame(tick);
 
     return () => {
@@ -135,8 +122,6 @@ export function CustomCursor() {
       document.documentElement.classList.remove('has-custom-cursor');
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerleave', onLeave);
-      window.removeEventListener('pointerdown', onDown);
-      window.removeEventListener('pointerup', onUp);
     };
   }, []);
 
@@ -148,16 +133,15 @@ export function CustomCursor() {
         ref={ringRef}
         className="fixed left-0 top-0 flex items-center justify-center rounded-full border transition-[border-color,background-color] duration-150 will-change-transform"
         style={{
-          width: 32,
-          height: 32,
+          width: 30,
+          height: 30,
           opacity: 0,
-          borderColor: 'rgba(0, 212, 255, 0.55)',
-          boxShadow: '0 0 14px rgba(139, 92, 246, 0.2)',
+          borderColor: 'rgba(21, 66, 57, 0.55)',
         }}
       >
         <span
           ref={labelRef}
-          className="font-mono text-[10px] font-medium tracking-wider text-cyan-200 transition-opacity duration-150"
+          className="font-mono text-[10px] font-medium tracking-wider text-[#faf8f4] transition-opacity duration-150"
           style={{ opacity: 0 }}
         >
           View
@@ -165,11 +149,8 @@ export function CustomCursor() {
       </div>
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#00d4ff] will-change-transform"
-        style={{
-          opacity: 0,
-          boxShadow: '0 0 8px rgba(0, 212, 255, 0.9)',
-        }}
+        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#154239] will-change-transform"
+        style={{ opacity: 0 }}
       />
     </div>
   );

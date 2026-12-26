@@ -17,7 +17,7 @@ function detectSoftwareWebGL(): boolean {
   }
 }
 
-function createSoftParticleTexture(): THREE.CanvasTexture {
+function createSoftDustTexture(): THREE.CanvasTexture {
   const size = 64;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -25,10 +25,9 @@ function createSoftParticleTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
   if (ctx) {
     const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    grad.addColorStop(0.28, 'rgba(125, 211, 252, 0.85)');
-    grad.addColorStop(0.65, 'rgba(139, 92, 246, 0.28)');
-    grad.addColorStop(1, 'rgba(5, 7, 13, 0)');
+    grad.addColorStop(0, 'rgba(21, 66, 57, 0.72)');
+    grad.addColorStop(0.35, 'rgba(155, 103, 45, 0.38)');
+    grad.addColorStop(1, 'rgba(244, 241, 234, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
   }
@@ -37,7 +36,7 @@ function createSoftParticleTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function createGridFloorTexture(): THREE.CanvasTexture {
+function createArchitecturalGridTexture(): THREE.CanvasTexture {
   const size = 512;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -45,8 +44,8 @@ function createGridFloorTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
   if (ctx) {
     ctx.clearRect(0, 0, size, size);
-    ctx.strokeStyle = 'rgba(0, 212, 255, 0.22)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(23, 24, 28, 0.08)';
+    ctx.lineWidth = 1.25;
     const divisions = 8;
     const step = size / divisions;
     for (let i = 0; i <= divisions; i++) {
@@ -55,14 +54,13 @@ function createGridFloorTexture(): THREE.CanvasTexture {
       ctx.moveTo(p, 0);
       ctx.lineTo(p, size);
       ctx.stroke();
-
       ctx.beginPath();
       ctx.moveTo(0, p);
       ctx.lineTo(size, p);
       ctx.stroke();
     }
-    ctx.strokeStyle = 'rgba(139, 92, 246, 0.35)';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(155, 103, 45, 0.16)';
+    ctx.lineWidth = 1.5;
     ctx.strokeRect(0, 0, size, size);
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -73,7 +71,6 @@ function createGridFloorTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-// Reusable scratch objects to prevent per-frame garbage collection
 const _dummy = new THREE.Object3D();
 const _tint = new THREE.Color();
 
@@ -102,10 +99,10 @@ export function CyberScene() {
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.08;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(0x05070d, 1);
+    renderer.setClearColor(0xf4f1ea, 1);
 
     const canvas = renderer.domElement;
     canvas.style.display = 'block';
@@ -115,8 +112,8 @@ export function CyberScene() {
     container.appendChild(canvas);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x05070d);
-    scene.fog = new THREE.FogExp2(0x05070d, 0.045);
+    scene.background = new THREE.Color(0xf4f1ea);
+    scene.fog = new THREE.FogExp2(0xf4f1ea, 0.048);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
@@ -128,57 +125,53 @@ export function CyberScene() {
     const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 80);
     camera.position.set(0, 0.35, 11.5);
 
-    // Three-point warm/cool studio lighting contrast
-    const hemiLight = new THREE.HemisphereLight(0x38bdf8, 0x0f172a, 0.9);
+    // Warm sunlit gallery lighting with crisp slate-emerald shadow fill
+    const hemiLight = new THREE.HemisphereLight(0xfffaf0, 0xcbd5d0, 1.35);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.8);
-    keyLight.position.set(6, 8, 7);
+    const keyLight = new THREE.DirectionalLight(0xfff4df, 1.85);
+    keyLight.position.set(6, 9, 8);
     scene.add(keyLight);
 
-    const cyanRim = new THREE.PointLight(0x00d4ff, 22, 26, 2);
-    cyanRim.position.set(-5.5, 3.2, 4);
-    scene.add(cyanRim);
+    const emeraldFill = new THREE.PointLight(0x1f6b5c, 16, 26, 2);
+    emeraldFill.position.set(-6, 2.5, 4);
+    scene.add(emeraldFill);
 
-    const purpleRim = new THREE.PointLight(0x8b5cf6, 26, 28, 2);
-    purpleRim.position.set(6.5, -2.2, 2.5);
-    scene.add(purpleRim);
+    const brassRim = new THREE.PointLight(0xd29c59, 18, 28, 2);
+    brassRim.position.set(6, -1.8, 3);
+    scene.add(brassRim);
 
-    // Composite multi-part 3D Gyroscopic Orbital Core positioned in deep ambient space
+    // Sculptural Architectural Brass & Deep Emerald Orrery / Astrolabe
     const reactorGroup = new THREE.Group();
-    reactorGroup.position.set(1.9, 1.2, -6.2);
+    reactorGroup.position.set(2.0, 1.3, -6.5);
     scene.add(reactorGroup);
 
-    const coreGeo = new THREE.IcosahedronGeometry(1.18, 1);
+    const coreGeo = new THREE.IcosahedronGeometry(1.12, 1);
     const coreMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0b1224,
-      metalness: 0.9,
-      roughness: 0.28,
-      clearcoat: 0.85,
-      clearcoatRoughness: 0.16,
-      emissive: 0x1e1b4b,
-      emissiveIntensity: 0.22,
+      color: 0x154239,
+      metalness: 0.32,
+      roughness: 0.24,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.14,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     reactorGroup.add(coreMesh);
 
     const innerWireGeo = new THREE.OctahedronGeometry(1.48, 0);
     const innerWireMat = new THREE.MeshBasicMaterial({
-      color: 0x00d4ff,
+      color: 0x9b672d,
       wireframe: true,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.24,
     });
     const innerWire = new THREE.Mesh(innerWireGeo, innerWireMat);
     reactorGroup.add(innerWire);
 
-    const ringAGeo = new THREE.TorusGeometry(2.25, 0.042, 16, 72);
+    const ringAGeo = new THREE.TorusGeometry(2.25, 0.044, 16, 72);
     const ringAMat = new THREE.MeshStandardMaterial({
-      color: 0x64748b,
-      metalness: 0.9,
-      roughness: 0.26,
-      emissive: 0x00d4ff,
-      emissiveIntensity: 0.14,
+      color: 0xb9894b,
+      metalness: 0.88,
+      roughness: 0.24,
     });
     const ringA = new THREE.Mesh(ringAGeo, ringAMat);
     ringA.rotation.x = Math.PI * 0.34;
@@ -186,58 +179,48 @@ export function CyberScene() {
 
     const ringBGeo = new THREE.TorusGeometry(2.85, 0.032, 16, 72);
     const ringBMat = new THREE.MeshStandardMaterial({
-      color: 0x8b5cf6,
-      metalness: 0.78,
-      roughness: 0.38,
-      emissive: 0x7c3aed,
-      emissiveIntensity: 0.28,
+      color: 0x1d4e44,
+      metalness: 0.62,
+      roughness: 0.36,
     });
     const ringB = new THREE.Mesh(ringBGeo, ringBMat);
     ringB.rotation.y = Math.PI * 0.26;
     ringB.rotation.x = -Math.PI * 0.18;
     reactorGroup.add(ringB);
 
-    const ringCGeo = new THREE.TorusGeometry(3.45, 0.02, 12, 96);
+    const ringCGeo = new THREE.TorusGeometry(3.48, 0.02, 12, 96);
     const ringCMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      metalness: 0.65,
-      roughness: 0.5,
-      emissive: 0x0284c7,
-      emissiveIntensity: 0.18,
+      color: 0x3b4048,
+      metalness: 0.72,
+      roughness: 0.44,
     });
     const ringC = new THREE.Mesh(ringCGeo, ringCMat);
     ringC.rotation.x = Math.PI * 0.48;
     ringC.rotation.y = -Math.PI * 0.12;
     reactorGroup.add(ringC);
 
-    //Instanced orbital satellite nodes around the core
+    // Instanced brass & emerald satellite facets
     const nodeCount = 24;
     const nodeGeo = new THREE.OctahedronGeometry(0.11, 0);
     const nodeMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      metalness: 0.5,
-      roughness: 0.25,
-      emissive: 0x38bdf8,
-      emissiveIntensity: 0.42,
+      metalness: 0.75,
+      roughness: 0.28,
     });
     const nodeInstances = new THREE.InstancedMesh(nodeGeo, nodeMat, nodeCount);
     const nodeRadii: number[] = [];
     const nodeAngles: number[] = [];
     const nodeTilts: number[] = [];
-    const palette = [0x00d4ff, 0x8b5cf6, 0x3b82f6];
+    const palette = [0x154239, 0x9b672d, 0x454a54];
     for (let i = 0; i < nodeCount; i++) {
       const angle = (i / nodeCount) * Math.PI * 2;
-      const radius = 2.15 + (i % 3) * 0.56;
-      const tilt = ((i % 5) - 2) * 0.35;
+      const radius = 2.25 + (i % 3) * 0.6;
+      const tilt = ((i % 5) - 2) * 0.34;
       nodeAngles.push(angle);
       nodeRadii.push(radius);
       nodeTilts.push(tilt);
-      _dummy.position.set(
-        Math.cos(angle) * radius,
-        Math.sin(tilt) * 0.9,
-        Math.sin(angle) * radius
-      );
-      const s = 0.72 + (i % 4) * 0.16;
+      _dummy.position.set(Math.cos(angle) * radius, Math.sin(tilt) * 0.85, Math.sin(angle) * radius);
+      const s = 0.7 + (i % 4) * 0.16;
       _dummy.scale.set(s, s, s);
       _dummy.updateMatrix();
       nodeInstances.setMatrixAt(i, _dummy.matrix);
@@ -249,36 +232,34 @@ export function CyberScene() {
     nodeInstances.computeBoundingSphere();
     reactorGroup.add(nodeInstances);
 
-    // Secondary subtle floating geometric sculpture tucked far lower-left
+    // Quiet secondary geometric form far lower-left
     const accentGroup = new THREE.Group();
     accentGroup.position.set(-7.8, -3.1, -7.2);
     scene.add(accentGroup);
-    const accentGeo = new THREE.DodecahedronGeometry(0.9, 0);
+    const accentGeo = new THREE.DodecahedronGeometry(0.88, 0);
     const accentMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
-      metalness: 0.85,
-      roughness: 0.32,
+      color: 0xded8cc,
+      metalness: 0.2,
+      roughness: 0.55,
     });
-    const accentSolid = new THREE.Mesh(accentGeo, accentMat);
-    accentGroup.add(accentSolid);
-    const accentFrameGeo = new THREE.EdgesGeometry(new THREE.DodecahedronGeometry(1.16, 0));
+    accentGroup.add(new THREE.Mesh(accentGeo, accentMat));
+    const accentFrameGeo = new THREE.EdgesGeometry(new THREE.DodecahedronGeometry(1.14, 0));
     const accentFrameMat = new THREE.LineBasicMaterial({
-      color: 0x8b5cf6,
+      color: 0x9b672d,
       transparent: true,
-      opacity: 0.32,
+      opacity: 0.38,
     });
-    const accentFrame = new THREE.LineSegments(accentFrameGeo, accentFrameMat);
-    accentGroup.add(accentFrame);
+    accentGroup.add(new THREE.LineSegments(accentFrameGeo, accentFrameMat));
 
-    // Horizon perspective grid plane receding into exponential fog
-    const gridTex = createGridFloorTexture();
+    // Faint architectural drafting floor grid
+    const gridTex = createArchitecturalGridTexture();
     gridTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const floorGeo = new THREE.PlaneGeometry(64, 64);
     const floorMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       map: gridTex,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.6,
       depthWrite: false,
       polygonOffset: true,
       polygonOffsetFactor: -1,
@@ -289,14 +270,14 @@ export function CyberScene() {
     floorMesh.position.y = -4.2;
     scene.add(floorMesh);
 
-    // Deep-space particle field
-    const particleCount = isSoftwareGl ? 180 : 320;
+    // Subtle floating mineral dust particles
+    const particleCount = isSoftwareGl ? 140 : 240;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 30;
       positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 20 - 3;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 18 - 3;
       const c = _tint.setHex(palette[i % palette.length]);
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
@@ -305,15 +286,14 @@ export function CyberScene() {
     const particleGeo = new THREE.BufferGeometry();
     particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const particleTex = createSoftParticleTexture();
+    const particleTex = createSoftDustTexture();
     const particleMat = new THREE.PointsMaterial({
-      size: 0.14,
+      size: 0.13,
       map: particleTex,
       vertexColors: true,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.34,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
     });
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
@@ -346,15 +326,13 @@ export function CyberScene() {
       renderer.setSize(w, h);
       renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
       if (w < 900) {
-        reactorGroup.position.set(2.4, 3.8, -8.8);
-        reactorGroup.scale.setScalar(0.55);
+        reactorGroup.position.set(2.5, 4.0, -9.2);
+        reactorGroup.scale.setScalar(0.5);
       } else {
-        reactorGroup.position.set(1.9, 1.35, -6.2);
-        reactorGroup.scale.setScalar(0.92);
+        reactorGroup.position.set(2.0, 1.3, -6.5);
+        reactorGroup.scale.setScalar(0.9);
       }
-      if (prefersReducedMotion) {
-        renderer.render(scene, camera);
-      }
+      if (prefersReducedMotion) renderer.render(scene, camera);
     };
 
     const handleContextLost = (e: Event) => {
@@ -373,9 +351,7 @@ export function CyberScene() {
     canvas.addEventListener('webglcontextlost', handleContextLost);
     canvas.addEventListener('webglcontextrestored', handleContextRestored);
 
-    if (!isSoftwareGl) {
-      renderer.compile(scene, camera);
-    }
+    if (!isSoftwareGl) renderer.compile(scene, camera);
 
     let frameId = 0;
     let isDisposed = false;
@@ -411,49 +387,43 @@ export function CyberScene() {
       lastTime = now;
       const elapsed = (now - startTime) * 0.001;
 
-      const dampFactor = 1 - Math.exp(-3.2 * dt);
+      const dampFactor = 1 - Math.exp(-3.0 * dt);
       state.smoothX += (state.pointerX - state.smoothX) * dampFactor;
       state.smoothY += (state.pointerY - state.smoothY) * dampFactor;
       state.smoothScroll += (state.scrollProgress - state.smoothScroll) * dampFactor;
 
-      camera.position.x = state.smoothX * 0.55;
-      camera.position.y = 0.35 - state.smoothY * 0.32 - state.smoothScroll * 2.2;
-      camera.lookAt(0, -state.smoothScroll * 1.4, -2);
+      camera.position.x = state.smoothX * 0.45;
+      camera.position.y = 0.35 - state.smoothY * 0.28 - state.smoothScroll * 2.0;
+      camera.lookAt(0, -state.smoothScroll * 1.2, -2);
 
-      // Gentle core rotation and orbital motion
-      coreMesh.rotation.y = elapsed * 0.16;
-      coreMesh.rotation.x = Math.sin(elapsed * 0.25) * 0.18;
-      innerWire.rotation.y = -elapsed * 0.22;
-      innerWire.rotation.z = elapsed * 0.12;
-      ringA.rotation.z = elapsed * 0.24;
-      ringB.rotation.z = -elapsed * 0.18;
-      ringC.rotation.z = elapsed * 0.11;
+      coreMesh.rotation.y = elapsed * 0.14;
+      coreMesh.rotation.x = Math.sin(elapsed * 0.22) * 0.15;
+      innerWire.rotation.y = -elapsed * 0.18;
+      innerWire.rotation.z = elapsed * 0.1;
+      ringA.rotation.z = elapsed * 0.2;
+      ringB.rotation.z = -elapsed * 0.15;
+      ringC.rotation.z = elapsed * 0.09;
 
       const isNarrow = window.innerWidth < 900;
-      const baseX = isNarrow ? 2.4 : 1.9;
-      const baseY = isNarrow ? 3.8 : 1.35;
-      reactorGroup.position.x = baseX + state.smoothScroll * 4.8 + state.smoothX * 0.25;
-      reactorGroup.position.y = baseY - state.smoothScroll * 1.1 + Math.sin(elapsed * 0.55) * 0.14;
+      const baseX = isNarrow ? 2.5 : 2.0;
+      const baseY = isNarrow ? 4.0 : 1.3;
+      reactorGroup.position.x = baseX + state.smoothScroll * 4.8 + state.smoothX * 0.22;
+      reactorGroup.position.y = baseY - state.smoothScroll * 1.0 + Math.sin(elapsed * 0.5) * 0.12;
 
-      accentGroup.rotation.y = elapsed * 0.14 + state.smoothScroll * 1.2;
-      accentGroup.rotation.x = elapsed * 0.09;
-      accentGroup.position.y = -3.1 + Math.cos(elapsed * 0.45) * 0.2 - state.smoothScroll * 1.4;
+      accentGroup.rotation.y = elapsed * 0.12 + state.smoothScroll * 1.2;
+      accentGroup.rotation.x = elapsed * 0.08;
+      accentGroup.position.y = -3.1 + Math.cos(elapsed * 0.4) * 0.18 - state.smoothScroll * 1.4;
 
-      particles.rotation.y = elapsed * 0.02 + state.smoothX * 0.03;
-      particles.position.y = -state.smoothScroll * 2.4;
-
-      gridTex.offset.y = (elapsed * 0.04 + state.smoothScroll * 0.6) % 1;
+      particles.rotation.y = elapsed * 0.015 + state.smoothX * 0.02;
+      particles.position.y = -state.smoothScroll * 2.2;
+      gridTex.offset.y = (elapsed * 0.025 + state.smoothScroll * 0.5) % 1;
 
       for (let i = 0; i < nodeCount; i++) {
-        const a = nodeAngles[i] + elapsed * (0.14 + (i % 3) * 0.04);
+        const a = nodeAngles[i] + elapsed * (0.12 + (i % 3) * 0.035);
         const r = nodeRadii[i];
         const t = nodeTilts[i];
-        _dummy.position.set(
-          Math.cos(a) * r,
-          Math.sin(t + elapsed * 0.25) * 0.85,
-          Math.sin(a) * r
-        );
-        const s = 0.65 + (i % 4) * 0.14;
+        _dummy.position.set(Math.cos(a) * r, Math.sin(t + elapsed * 0.22) * 0.8, Math.sin(a) * r);
+        const s = 0.65 + (i % 4) * 0.12;
         _dummy.scale.set(s, s, s);
         _dummy.rotation.set(a, a * 0.7, 0);
         _dummy.updateMatrix();
@@ -472,11 +442,8 @@ export function CyberScene() {
           updateScene(performance.now());
           renderer.render(scene, camera);
         }
-        if (isSoftwareGl) {
-          afterDraw(tick);
-        } else {
-          frameId = requestAnimationFrame(tick);
-        }
+        if (isSoftwareGl) afterDraw(tick);
+        else frameId = requestAnimationFrame(tick);
       };
       tick();
     }
@@ -515,9 +482,7 @@ export function CyberScene() {
       particleMat.dispose();
       particleTex.dispose();
       renderer.dispose();
-      if (canvas.parentNode === container) {
-        container.removeChild(canvas);
-      }
+      if (canvas.parentNode === container) container.removeChild(canvas);
     };
   }, []);
 
@@ -527,26 +492,22 @@ export function CyberScene() {
       data-testid="cyber-scene-backdrop"
       aria-hidden="true"
     >
-      <div
-        ref={mountRef}
-        className={`h-full w-full ${webglFallback ? 'hidden' : 'block'}`}
-      />
-      {/* Fallback ambient gradient when WebGL is unavailable */}
+      <div ref={mountRef} className={`h-full w-full ${webglFallback ? 'hidden' : 'block'}`} />
       {webglFallback && (
         <div
           className="h-full w-full"
           style={{
             background:
-              'radial-gradient(circle at 75% 30%, rgba(139, 92, 246, 0.22), transparent 42%), radial-gradient(circle at 20% 70%, rgba(0, 212, 255, 0.16), transparent 45%), #05070d',
+              'radial-gradient(circle at 76% 24%, rgba(185, 137, 75, 0.14), transparent 44%), radial-gradient(circle at 18% 78%, rgba(21, 66, 57, 0.1), transparent 48%), #f4f1ea',
           }}
         />
       )}
-      {/* Readability vignette so typography always maintains WCAG AA contrast */}
+      {/* Soft ivory readability wash so typography always feels calm and gallery-crisp */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 48% 34%, rgba(5, 7, 13, 0.42) 0%, rgba(5, 7, 13, 0.68) 65%, rgba(5, 7, 13, 0.9) 100%)',
+            'radial-gradient(circle at 46% 36%, rgba(244, 241, 234, 0.56) 0%, rgba(244, 241, 234, 0.72) 66%, rgba(244, 241, 234, 0.88) 100%)',
         }}
       />
     </div>

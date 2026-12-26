@@ -91,17 +91,17 @@ export function PortraitReveal() {
       }
 
       if (warpRingRef.current) {
-        const wr = radius + 8;
+        const wr = radius + 7;
         const wd = wr * 2;
         warpRingRef.current.style.width = `${wd.toFixed(1)}px`;
         warpRingRef.current.style.height = `${wd.toFixed(1)}px`;
-        warpRingRef.current.style.transform = `translate3d(${(x - wr).toFixed(1)}px, ${(y - wr).toFixed(1)}px, 0) rotate(${(elapsed * 24).toFixed(1)}deg)`;
-        warpRingRef.current.style.opacity = showRing ? (opacity * 0.72).toFixed(3) : '0';
+        warpRingRef.current.style.transform = `translate3d(${(x - wr).toFixed(1)}px, ${(y - wr).toFixed(1)}px, 0) rotate(${(elapsed * 20).toFixed(1)}deg)`;
+        warpRingRef.current.style.opacity = showRing ? (opacity * 0.65).toFixed(3) : '0';
       }
 
       if (turbulenceRef.current && showRing && !prefersReduced) {
-        const fx = (0.018 + Math.sin(elapsed * 2.1) * 0.004).toFixed(4);
-        const fy = (0.024 + Math.cos(elapsed * 1.7) * 0.005).toFixed(4);
+        const fx = (0.016 + Math.sin(elapsed * 1.9) * 0.003).toFixed(4);
+        const fy = (0.022 + Math.cos(elapsed * 1.6) * 0.004).toFixed(4);
         turbulenceRef.current.setAttribute('baseFrequency', `${fx} ${fy}`);
       }
 
@@ -130,7 +130,7 @@ export function PortraitReveal() {
       targetRef.current = { x, y, radius: getRadiusForRect(rect.width), opacity: 1 };
     }
 
-    const tilt = computeCardTilt(clientX, clientY, rect, 5.5);
+    const tilt = computeCardTilt(clientX, clientY, rect, 4.5);
     tiltTargetRef.current = { rx: tilt.rotateX, ry: tilt.rotateY };
   };
 
@@ -141,7 +141,12 @@ export function PortraitReveal() {
     if (rect && !activeRef.current && modeRef.current === 'spotlight') {
       const startX = e.clientX - rect.left;
       const startY = e.clientY - rect.top;
-      currentRef.current = { x: startX, y: startY, radius: Math.max(8, currentRef.current.radius), opacity: currentRef.current.opacity };
+      currentRef.current = {
+        x: startX,
+        y: startY,
+        radius: Math.max(8, currentRef.current.radius),
+        opacity: currentRef.current.opacity,
+      };
     }
     updatePointerTarget(e.clientX, e.clientY);
   };
@@ -169,7 +174,6 @@ export function PortraitReveal() {
       setMode('suit');
       return;
     }
-    // In spotlight mode on touch or click, toggle full/centered spotlight reveal
     const rect = frameRef.current?.getBoundingClientRect();
     const next = !mobileRevealed;
     setMobileRevealed(next);
@@ -196,36 +200,32 @@ export function PortraitReveal() {
 
   return (
     <div className="flex flex-col items-center lg:items-end gap-4 w-full">
-      {/* Offscreen SVG turbulence filter for subtle luminous distortion ring */}
       <svg className="sr-only" aria-hidden="true" width="0" height="0">
         <defs>
           <filter id="spotlight-warp" x="-20%" y="-20%" width="140%" height="140%">
             <feTurbulence
               ref={turbulenceRef}
               type="fractalNoise"
-              baseFrequency="0.018 0.024"
+              baseFrequency="0.016 0.022"
               numOctaves="2"
               seed="7"
               result="noise"
             />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </defs>
       </svg>
 
-      {/* Outer perspective frame */}
+      {/* Gallery-framed portrait */}
       <div
         ref={tiltRef}
-        className="relative w-full max-w-[470px] will-change-transform"
+        className="relative w-full max-w-[468px] will-change-transform"
         style={{ transformStyle: 'preserve-3d' }}
       >
-        {/* Subtle ambient corner glow behind frame */}
+        {/* Subtle offset architectural backing plate */}
         <div
-          className="pointer-events-none absolute -inset-4 -z-10 rounded-[28px] opacity-65"
-          style={{
-            background:
-              'radial-gradient(circle at 24% 20%, rgba(0, 212, 255, 0.24), transparent 52%), radial-gradient(circle at 80% 82%, rgba(139, 92, 246, 0.28), transparent 54%)',
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-3 -right-3 top-3 left-3 -z-10 rounded-[6px] border border-[#9b672d]/35 bg-[#e9e3d7]/70"
         />
 
         <div
@@ -242,7 +242,7 @@ export function PortraitReveal() {
           onPointerLeave={handlePointerLeave}
           onClick={handleClickToggle}
           onKeyDown={handleKeyDown}
-          className="group relative aspect-square w-full overflow-hidden rounded-[22px] border border-white/15 bg-[#0b0f1a] shadow-[0_32px_90px_-28px_rgba(0,0,0,0.92)] select-none touch-manipulation"
+          className="group relative aspect-square w-full overflow-hidden rounded-[6px] border border-[#17181c]/15 bg-[#2a2d32] shadow-[0_28px_60px_-28px_rgba(23,24,28,0.42)] select-none touch-manipulation"
         >
           {/* Base Layer: Professional 3D Portrait in Black Suit */}
           {!primaryFailed ? (
@@ -257,13 +257,13 @@ export function PortraitReveal() {
               className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
             />
           ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#0f1629] to-[#05070d] p-8 text-center">
-              <span className="font-display text-2xl font-semibold text-white">{PROFILE.displayName}</span>
-              <span className="mt-2 text-sm text-slate-400">Professional 3D Portrait</span>
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#154239] p-8 text-center">
+              <span className="font-display text-2xl font-semibold text-[#faf8f4]">{PROFILE.displayName}</span>
+              <span className="mt-2 text-sm text-[#e8e3d8]">Professional 3D Portrait</span>
             </div>
           )}
 
-          {/* Reveal Layer: Cyberpunk Anime Portrait inside cursor-tracked spotlight */}
+          {/* Reveal Layer: Cyberpunk Anime Portrait inside spotlight */}
           <div
             ref={revealLayerRef}
             data-testid="portrait-reveal-layer"
@@ -285,13 +285,13 @@ export function PortraitReveal() {
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
               />
             ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#2e1065] via-[#0f172a] to-[#083344] p-8 text-center">
-                <span className="font-display text-2xl font-semibold text-white">Cyberpunk Identity</span>
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#17181c] p-8 text-center">
+                <span className="font-display text-2xl font-semibold text-[#faf8f4]">Cyberpunk Identity</span>
               </div>
             )}
           </div>
 
-          {/* Distorted luminous aura perimeter */}
+          {/* Subtle burnished brass optical shimmer perimeter */}
           <div
             ref={warpRingRef}
             aria-hidden="true"
@@ -300,40 +300,38 @@ export function PortraitReveal() {
               opacity: 0,
               filter: 'url(#spotlight-warp)',
               background:
-                'conic-gradient(from 0deg, rgba(0,212,255,0.85), rgba(139,92,246,0.9), rgba(59,130,246,0.75), rgba(0,212,255,0.85))',
-              WebkitMaskImage: 'radial-gradient(closest-side, transparent 86%, black 93%, transparent 100%)',
-              maskImage: 'radial-gradient(closest-side, transparent 86%, black 93%, transparent 100%)',
+                'conic-gradient(from 0deg, rgba(210,156,89,0.92), rgba(250,248,244,0.85), rgba(21,66,57,0.85), rgba(210,156,89,0.92))',
+              WebkitMaskImage: 'radial-gradient(closest-side, transparent 87%, black 93%, transparent 100%)',
+              maskImage: 'radial-gradient(closest-side, transparent 87%, black 93%, transparent 100%)',
             }}
           />
 
-          {/* Crisp glowing circular spotlight border */}
+          {/* Crisp brass-gold spotlight ring */}
           <div
             ref={ringRef}
             aria-hidden="true"
             className="pointer-events-none absolute left-0 top-0 rounded-full will-change-transform"
             style={{
               opacity: 0,
-              border: '2px solid rgba(125, 211, 252, 0.92)',
-              boxShadow:
-                '0 0 24px rgba(0, 212, 255, 0.45), 0 0 42px rgba(139, 92, 246, 0.35), inset 0 0 28px rgba(139, 92, 246, 0.22)',
+              border: '2px solid rgba(250, 248, 244, 0.92)',
+              boxShadow: '0 0 20px rgba(185, 137, 75, 0.55), inset 0 0 18px rgba(23, 24, 28, 0.25)',
             }}
           />
 
-          {/* Subtle bottom gradient scrim for crisp caption legibility */}
+          {/* Scrim for crisp bottom caption */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
             style={{
-              background: 'linear-gradient(to top, rgba(5, 7, 13, 0.86) 0%, rgba(5, 7, 13, 0.32) 55%, transparent 100%)',
+              background: 'linear-gradient(to top, rgba(20, 22, 26, 0.82) 0%, rgba(20, 22, 26, 0.22) 60%, transparent 100%)',
             }}
           />
 
-          {/* Clean unboxed caption along the bottom edge */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-4 text-xs text-slate-200/90">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-4 text-xs text-[#faf8f4]">
             <span className="font-medium tracking-wide">
               {mode === 'cyberpunk' ? 'Creative Cyberpunk Identity' : 'Professional 3D Identity'}
             </span>
-            <span className="flex items-center gap-1.5 text-cyan-300">
+            <span className="flex items-center gap-1.5 text-[#ebd2ad]">
               {mode === 'cyberpunk' ? <Sparkles className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               <span>
                 {mode === 'cyberpunk'
@@ -349,9 +347,9 @@ export function PortraitReveal() {
         </div>
       </div>
 
-      {/* Interactive segmented identity switch beneath the portrait */}
+      {/* Clean architectural underline mode selector */}
       <div
-        className="panel-glass-subtle flex w-full max-w-[470px] items-center justify-between gap-1 rounded-xl p-1"
+        className="flex w-full max-w-[468px] items-center justify-between border-b border-[#17181c]/14 pt-2"
         role="group"
         aria-label="Portrait display mode"
       >
@@ -370,13 +368,17 @@ export function PortraitReveal() {
               onClick={() => setMode(item.id)}
               aria-pressed={isActive}
               data-cursor="button"
-              className={`flex-1 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
-                isActive
-                  ? 'bg-gradient-to-r from-[#00d4ff]/20 to-[#8b5cf6]/25 text-white border border-[#00d4ff]/40'
-                  : 'text-slate-400 hover:text-slate-100 border border-transparent'
+              className={`relative whitespace-nowrap px-2 pb-2.5 text-xs font-semibold tracking-wide transition-colors ${
+                isActive ? 'text-[#154239]' : 'text-[#50545d] hover:text-[#17181c]'
               }`}
             >
               {item.label}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-0 -bottom-px h-[2px] bg-[#154239] transition-opacity ${
+                  isActive ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
             </button>
           );
         })}
